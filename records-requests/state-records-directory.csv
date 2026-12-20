@@ -1,0 +1,52 @@
+state,records_law,residency_limit,psych_hospital_licensing_agency,state_mental_health_authority_and_state_hospitals,public_data_to_check_first,confidence,status
+AL,"Ala. Code 36-12-40",Possible (statute says citizens),ADPH Bureau of Health Provider Standards,Alabama Dept of Mental Health,,Likely,not started
+AK,"AS 40.25.110",No,Dept of Health - Health Facilities Licensing & Certification,Dept of Health - Division of Behavioral Health (Alaska Psychiatric Institute),,Likely,not started
+AZ,"A.R.S. 39-121",No,ADHS Bureau of Medical Facilities Licensing,AHCCCS (SMHA); Arizona State Hospital run by ADHS,,Likely,not started
+AR,"Ark. Code 25-19-101",Yes (Arkansas citizens),Dept of Health - Health Facility Services,DHS Division of Aging Adult & Behavioral Health Services (Arkansas State Hospital),,Likely,not started
+CA,"Gov. Code 7920.000 (CPRA)",No,CDPH Center for Health Care Quality,DHCS (SMHA); Dept of State Hospitals,HCAI hospital annual financial disclosures (licensed and staffed beds),Likely,not started
+CO,"C.R.S. 24-72-201 (CORA)",No,CDPHE Health Facilities & EMS Division,Behavioral Health Administration; CDHS Office of Civil & Forensic Mental Health (state hospitals),,Likely,not started
+CT,"C.G.S. 1-200 (FOIA)",No,DPH Facility Licensing & Investigations Section,DMHAS (adults); DCF (children),,Likely,not started
+DE,"29 Del. C. 10001",Possible (statute says citizens),DHSS Division of Health Care Quality,DHSS Division of Substance Abuse & Mental Health (Delaware Psychiatric Center),,Likely,not started
+DC,"D.C. Code 2-531",No,DC Health - Health Regulation & Licensing Administration,Dept of Behavioral Health (Saint Elizabeths Hospital),,Likely,not started
+FL,"F.S. ch. 119",No,AHCA Division of Health Quality Assurance,DCF Office of Substance Abuse & Mental Health (state hospitals),,Likely,not started
+GA,"O.C.G.A. 50-18-70",No,DCH Healthcare Facility Regulation,DBHDD,,Likely,not started
+HI,"HRS ch. 92F (UIPA)",No,DOH Office of Health Care Assurance,DOH Adult Mental Health Division (Hawaii State Hospital),,Likely,not started
+ID,"Idaho Code 74-101",No,IDHW Bureau of Facility Standards,IDHW Division of Behavioral Health (state hospitals),,Likely,not started
+IL,"5 ILCS 140",No,IDPH Office of Health Care Regulation,IDHS Division of Mental Health,,Likely,not started
+IN,"IC 5-14-3 (APRA)",No,FSSA Division of Mental Health & Addiction (private psychiatric hospitals; 440 IAC 1.5),FSSA DMHA,,Verified (licensing),not started
+IA,"Iowa Code ch. 22",No,Dept of Inspections Appeals & Licensing,Iowa HHS (mental health institutes),,Likely,not started
+KS,"K.S.A. 45-215 (KORA)",No,KDADS (private psychiatric hospitals),KDADS Behavioral Health Services (Osawatomie & Larned state hospitals),,Verified (licensing),not started
+KY,"KRS 61.870",No,CHFS Office of Inspector General,CHFS Dept for Behavioral Health Developmental & Intellectual Disabilities,,Likely,not started
+LA,"La. R.S. 44:1",No,LDH Health Standards Section,LDH Office of Behavioral Health,,Likely,not started
+ME,"1 M.R.S. 400 (FOAA)",No,DHHS Division of Licensing & Certification,DHHS Office of Behavioral Health (Riverview & Dorothea Dix),,Likely,not started
+MD,"Md. Code GP 4-101 (PIA)",No,MDH Office of Health Care Quality,MDH Behavioral Health Administration,,Likely,not started
+MA,"G.L. c. 66 s. 10",No,Dept of Mental Health (licenses psychiatric hospitals),Dept of Mental Health,,Likely,not started
+MI,"MCL 15.231 (FOIA)",No,LARA Bureau of Community & Health Systems,MDHHS (state hospitals),LARA psychiatric hospital licensing reports,Verified (licensing),not started
+MN,"Minn. Stat. ch. 13",No,MDH Health Regulation Division,DHS; Direct Care & Treatment (state-operated hospitals),,Likely,not started
+MS,"Miss. Code 25-61-1",No,MSDH Health Facilities Licensure & Certification,Dept of Mental Health,,Likely,not started
+MO,"RSMo ch. 610 (Sunshine Law)",No,DHSS Section for Health Standards & Licensure,DMH Division of Behavioral Health,,Likely,not started
+MT,"MCA 2-6-1001",No,DPHHS Quality Assurance Division,DPHHS Behavioral Health & Developmental Disabilities Division (Montana State Hospital),,Likely,not started
+NE,"Neb. Rev. Stat. 84-712",No,DHHS Division of Public Health - Licensure Unit,DHHS Division of Behavioral Health (regional centers),,Likely,not started
+NV,"NRS ch. 239",No,DPBH Bureau of Health Care Quality & Compliance,DHHS Division of Public & Behavioral Health,,Likely,not started
+NH,"RSA 91-A",No,DHHS Health Facilities Licensing Unit,DHHS Division for Behavioral Health (New Hampshire Hospital),,Likely,not started
+NJ,"N.J.S.A. 47:1A-1 (OPRA)",Possible (statute says citizens),Dept of Health,DHS Division of Mental Health & Addiction Services; state psychiatric hospitals run by DOH,,Likely,not started
+NM,"NMSA 14-2-1 (IPRA)",No,DOH Division of Health Improvement (verify after 2024 Health Care Authority reorganization),Health Care Authority Behavioral Health Services Division; NM Behavioral Health Institute (DOH),,Guessing,not started
+NY,"Public Officers Law 84 (FOIL)",No,Office of Mental Health (Article 31 licenses),Office of Mental Health,,Likely,not started
+NC,"G.S. ch. 132",No,DHHS Division of Health Service Regulation,DHHS Division of Mental Health DD & SUS; Division of State Operated Healthcare Facilities,State Medical Facilities Plan bed inventory,Likely,not started
+ND,"NDCC 44-04-18",No,HHS Health Facilities,HHS Behavioral Health (North Dakota State Hospital),,Likely,not started
+OH,"ORC 149.43",No,OhioMHAS (inpatient psychiatric service provider license; OAC 5122-14),OhioMHAS,,Verified (licensing),not started
+OK,"51 O.S. 24A.1",No,OSDH Medical Facilities Service,ODMHSAS,,Likely,not started
+OR,"ORS 192.311",No,OHA Health Care Regulation & Quality Improvement,OHA Behavioral Health Division; Oregon State Hospital,,Likely,not started
+PA,"65 P.S. 67.101 (RTKL)",No,DHS Office of Mental Health & Substance Abuse Services,DHS OMHSAS,,Likely,not started
+RI,"R.I.G.L. 38-2 (APRA)",No,RIDOH Center for Health Facilities Regulation,BHDDH (Eleanor Slater Hospital),,Likely,not started
+SC,"S.C. Code 30-4-10 (FOIA)",No,Dept of Public Health - Healthcare Quality (hospital licensure),Dept of Behavioral Health & Developmental Disabilities (verify after 2024 restructuring),,Verified (licensing),not started
+SD,"SDCL 1-27",No,DOH Office of Licensure & Certification,DSS Division of Behavioral Health (Human Services Center),,Likely,not started
+TN,"T.C.A. 10-7-503",Yes (Tennessee citizens),TDMHSAS Office of Licensure,TDMHSAS (regional mental health institutes),,Likely,not started
+TX,"Gov't Code ch. 552 (PIA)",No,HHSC Health Care Regulation,HHSC (state hospitals),,Likely,not started
+UT,"Utah Code 63G-2 (GRAMA)",No,DHHS Office of Licensing,DHHS Office of Substance Use & Mental Health; Utah State Hospital,,Likely,not started
+VT,"1 V.S.A. 315",No,DAIL Division of Licensing & Protection,Dept of Mental Health (Vermont Psychiatric Care Hospital),,Likely,not started
+VA,"Va. Code 2.2-3700 (VFOIA)",Yes (Virginia citizens and media),DBHDS Office of Licensing (VDH licenses general hospitals),DBHDS,,Likely,not started
+WA,"RCW 42.56 (PRA)",No,DOH (private psychiatric hospitals under RCW 71.12),HCA (SMHA); DSHS Behavioral Health Administration runs state hospitals,,Likely,not started
+WV,"W. Va. Code 29B-1",No,OHFLAC,Bureau for Behavioral Health; state hospitals under Dept of Health Facilities,,Likely,not started
+WI,"Wis. Stat. 19.31",No,DHS Division of Quality Assurance,DHS Division of Care & Treatment Services,,Likely,not started
+WY,"Wyo. Stat. 16-4-201",No,WDH Healthcare Licensing & Surveys,WDH Behavioral Health Division (Wyoming State Hospital),,Likely,not started
