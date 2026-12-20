@@ -21,8 +21,18 @@ nav a{color:#e8ecfc;text-decoration:none;flex:none}nav a:hover{text-decoration:u
 #hero{background:var(--blue);color:#fff}#hero h1{color:#fff}#hero p{color:#e8ecfc}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
-.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;margin-top:24px}
-.fig b{display:block;font:700 clamp(28px,3.4vw,40px)/1 Georgia,serif}.fig span{font-size:14px;color:#e8ecfc}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--fp)}
+@media(max-width:860px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{padding:18px 20px 4px 0;border-bottom:1px solid var(--line)}
+.stat b{display:block;font:700 clamp(34px,4.4vw,56px)/1 Georgia,serif;color:var(--fp)}.stat span{display:block;margin-top:8px;font-size:15px;color:var(--soft);max-width:22ch}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:start}
+@media(max-width:860px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
+#map{width:100%;height:auto;display:block}#map path{stroke:var(--bg);stroke-width:1;cursor:pointer}#map path:hover{stroke:var(--orange);stroke-width:2}#map path.on{stroke:var(--orange);stroke-width:3}
+#map path:focus-visible{outline:none;stroke:var(--orange);stroke-width:3}
+.panel{background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--fp);padding:18px;border-radius:4px}
+.panel select{width:100%;margin-top:4px}
+.panel dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;margin:14px 0}.panel dt{color:var(--soft);font-size:14px}.panel dd{margin:0;font-weight:700;text-align:right}
+.panel .big{font:700 40px/1 Georgia,serif;color:var(--fp);margin:14px 0 2px}
 .hbars{display:grid;gap:10px;position:relative}
 .hrow{display:grid;grid-template-columns:11em minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
 .track{position:relative;height:30px}
@@ -65,15 +75,14 @@ footer{background:#20222e;color:#e8ecfc}footer a{color:#e8ecfc}
 </head>
 <body>
 <nav aria-label="Sections">
-  <a href="#hero">Overview</a><a href="#states">States</a><a href="#size">Size and the IMD rule</a><a href="#trend">Trends</a><a href="#money">Finances</a><a href="#find">Find a hospital</a><a href="#policy">Policy</a><a href="#data">Data and methods</a>
+  <a href="#hero">Overview</a><a href="#stats">Summary stats</a><a href="#size">Size and the IMD rule</a><a href="#trend">Trends</a><a href="#money">Finances</a><a href="#states">States</a><a href="#find">Find a hospital</a><a href="#policy">Policy</a><a href="#data">Data and methods</a>
 </nav>
 
 <header id="hero" class="band">
   <div class="wrap hero">
     <div>
-      <h1 id="headline">The average US psychiatric hospital is about half the size of a general hospital</h1>
+      <h1 id="headline">The US has a shortage of psychiatric hospital beds</h1>
       <p id="lede">Loading the latest CMS cost report data…</p>
-      <div class="figs" id="figs"></div>
     </div>
     <div>
       <h3 style="color:#fff">Average beds per hospital</h3>
@@ -83,14 +92,10 @@ footer{background:#20222e;color:#e8ecfc}footer a{color:#e8ecfc}
   </div>
 </header>
 
-<section id="states" class="band">
+<section id="stats" class="band">
   <div class="wrap">
-    <h2>Psychiatric beds by state</h2>
-    <p>Beds in freestanding psychiatric hospitals and in psychiatric units of general hospitals, per 100,000 residents. Select a state to filter the simulator and the hospital list.</p>
-    <div class="scroll tall"><table class="stack" id="statetable"><thead><tr>
-      <th data-k="name">State</th><th class="num" data-k="hospitals">Psych hospitals</th><th class="num" data-k="beds">Psych hospital beds</th><th class="num" data-k="beds_per_100k">Per 100k</th><th class="num" data-k="unit_beds">General hospital unit beds</th><th class="num" data-k="all_beds_per_100k">All psych beds per 100k</th><th class="num" data-k="imd_16_hospitals">Hospitals with 16 or fewer beds</th>
-    </tr></thead><tbody></tbody></table></div>
-    <p class="note">Population: US Census Bureau Vintage 2024 estimates. A state can show few beds because its state hospitals are not Medicare-certified and so file no cost report (Montana's state hospital lost certification in 2022).</p>
+    <h2>Summary stats</h2>
+    <div class="stats" id="figs"></div>
   </div>
 </section>
 
@@ -130,17 +135,35 @@ footer{background:#20222e;color:#e8ecfc}footer a{color:#e8ecfc}
 
 <section id="money" class="band alt">
   <div class="wrap">
-    <h2>Many private psychiatric hospitals lose money</h2>
+    <h2>Many psychiatric hospitals lose money</h2>
     <p id="moneytext"></p>
     <div class="grid2">
       <div><h3>Share reporting negative net income</h3><p class="note">By size; number of hospitals in parentheses.</p><div id="finbars"></div></div>
-      <div><h3>Median operating expense per patient day</h3><div id="costbars"></div>
-      <p class="note">Public hospitals are shown for costs only. Their state funding usually is not booked as patient revenue, so their reported margins are not comparable. Cost reports are unaudited, and chain hospitals' results depend on how the parent company allocates costs.</p></div>
+      <div><h3>Median operating expense per patient day</h3><div id="costbars"></div></div>
     </div>
+    <p class="note" style="max-width:none;margin-top:40px">Public hospitals are shown for costs only. Their state funding usually is not booked as patient revenue, so their reported margins are not comparable. Cost reports are unaudited, and chain hospitals' results depend on how the parent company allocates costs.</p>
   </div>
 </section>
 
-<section id="find" class="band">
+<section id="states" class="band">
+  <div class="wrap">
+    <h2>Psychiatric beds by state</h2>
+    <p>Beds in freestanding psychiatric hospitals and in psychiatric units of general hospitals, per 100,000 residents. Select a state on the map or from the list to see its figures and filter the hospital list below.</p>
+    <div class="mapgrid">
+      <div>
+        <div class="key" id="mapkey"></div>
+        <svg id="map" viewBox="0 0 975 610" role="img" aria-label="Map of psychiatric beds per 100,000 residents by state"></svg>
+      </div>
+      <aside class="panel" id="panel" aria-live="polite">
+        <label for="mapstate" class="note">State<select id="mapstate"><option value="">Choose a state</option></select></label>
+        <div id="panelbody"><p class="note">Select a state to see its numbers.</p></div>
+      </aside>
+    </div>
+    <p class="note">Population: US Census Bureau Vintage 2024 estimates. A state can show few beds because its state hospitals are not Medicare-certified and so file no cost report (Montana's state hospital lost certification in 2022). Map boundaries: US Census Bureau via us-atlas.</p>
+  </div>
+</section>
+
+<section id="find" class="band alt">
   <div class="wrap">
     <h2>Find a hospital</h2>
     <div class="controls">
@@ -153,25 +176,24 @@ footer{background:#20222e;color:#e8ecfc}footer a{color:#e8ecfc}
     <div class="scroll tall"><table class="stack" id="hosptable"><thead><tr>
       <th data-k="name">Hospital</th><th data-k="state">State</th><th data-k="ownership">Ownership</th><th class="num" data-k="beds">Beds</th><th class="num" data-k="occupancy">Occupancy</th><th class="num" data-k="medicaid_share">Medicaid share of discharges</th><th class="num" data-k="net_margin">Net margin</th>
     </tr></thead><tbody></tbody></table></div>
-    <p class="note">Occupancy is patient days divided by available bed days. Net margin is net income over net patient revenue, shown for private hospitals only. Data flags mark values to treat with caution, such as a reporting period shorter than 300 days or occupancy above 100%.</p>
+    <p class="note" style="max-width:none">Occupancy is patient days divided by available bed days. Net margin is net income over net patient revenue, shown for private hospitals only. Data flags mark values to treat with caution, such as a reporting period shorter than 300 days or occupancy above 100%.</p>
   </div>
 </section>
 
-<section id="policy" class="band alt">
+<section id="policy" class="band">
   <div class="wrap">
     <h2>Policy recommendations</h2>
-    <p>Drawn from <i>US Psychiatric Hospitals Under Medicaid's Institutions for Mental Diseases (IMD) Exclusion</i> (Manhattan Institute, 2025) and updated with the latest data. Each comes with the strongest objection to it.</p>
     <div class="recs" id="recs"></div>
+    <p style="margin-top:28px">Read more in <a href="https://manhattan.institute/article/us-psychiatric-hospitals-under-medicaids-institutions-for-mental-diseases-exclusion">US Psychiatric Hospitals Under Medicaid's Institutions for Mental Diseases (IMD) Exclusion</a> (2025).</p>
   </div>
 </section>
 
-<section id="data" class="band">
+<section id="data" class="band alt">
   <div class="wrap grid2">
     <div>
       <h2>Data and methods</h2>
       <p>Source: CMS Healthcare Cost Report Information System (HCRIS), hospital form 2552-10, downloaded from CMS. A year is the calendar year in which a hospital's cost reporting period began. Psychiatric hospitals are Medicare-certified hospitals with CMS Certification Numbers ending 4000 to 4499; general hospitals end 0001 to 0879. A hospital is included if it reports beds and at least one patient day; where a hospital filed more than one report in a year, the longest period is used.</p>
       <p>Beds are the hospital's own report of beds available, not a verified count of beds staffed and in operation. Hospitals without Medicare certification, including some state hospitals, file no cost report and are not counted. Unusual values are flagged in the downloads, not removed.</p>
-      <p>Compared with the 2025 report, this count also includes hospitals that reported no Medicare patient days, which the report's method excluded (15 hospitals and about 2,500 beds in 2022, mostly state hospitals).</p>
     </div>
     <div>
       <h3>Downloads</h3>
@@ -180,8 +202,6 @@ footer{background:#20222e;color:#e8ecfc}footer a{color:#e8ecfc}
         <li><a href="data/all_hospital_year.csv">Psychiatric and general hospitals (CSV)</a></li>
         <li><a href="https://github.com/carodelgorm/us-psych-hospital-beds">Code and documentation on GitHub</a></li>
       </ul>
-      <h3>Coming next</h3>
-      <p>Public records requests to every state for the number of beds actually staffed and in operation, to compare with what hospitals report to CMS.</p>
       <p class="note" id="built"></p>
     </div>
   </div>
@@ -202,42 +222,56 @@ const pct = (n, d = 0) => n == null ? "" : (n * 100).toFixed(d) + "%";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const $ = id => document.getElementById(id);
 
-fetch("data/site.json").then(r => r.json()).then(start).catch(() => { $("lede").textContent = "The data file could not be loaded."; });
+Promise.all(["data/site.json", "data/state-paths.json"].map(u => fetch(u).then(r => r.json()))).then(([S, P]) => start(S, P)).catch(() => { $("lede").textContent = "The data file could not be loaded."; });
 
-function start(S) {
+function start(S, P) {
   const N = S.national, Y = S.meta.latest_year, H = S.hospitals;
   const t0 = S.trend[0], t1 = S.trend[S.trend.length - 1];
   const grow = (a, b) => Math.round((b / a - 1) * 100);
 
-  $("lede").textContent = `In ${Y}, ${fmt(N.psych.hospitals)} freestanding psychiatric hospitals reported ${fmt(N.psych.beds)} beds to Medicare. The average hospital had ${fmt(N.psych.mean_beds)} beds and the median ${fmt(N.psych.median_beds)}, against ${fmt(N.general.mean_beds)} and ${fmt(N.general.median_beds)} for general acute care hospitals.`;
+  $("lede").textContent = `In ${Y}, ${fmt(N.psych.hospitals)} freestanding psychiatric hospitals reported ${fmt(N.psych.beds)} beds to CMS. The average hospital had ${fmt(N.psych.mean_beds)} beds and the median ${fmt(N.psych.median_beds)}, against ${fmt(N.general.mean_beds)} and ${fmt(N.general.median_beds)} for general acute care hospitals.`;
   const figs = [
     [fmt(N.psych.hospitals), "psychiatric hospitals"],
     [fmt(N.psych.beds), "beds in those hospitals"],
     [fmt(N.units.beds), `beds in psychiatric units of ${fmt(N.units.hospitals)} general hospitals`],
     [fmt(N.imd_16.hospitals), `hospitals small enough for Medicaid under the 16-bed rule (${pct(N.imd_16.hospitals / N.psych.hospitals)})`],
   ];
-  $("figs").innerHTML = figs.map(([b, s]) => `<div class="fig"><b>${b}</b><span>${s}</span></div>`).join("");
+  $("figs").innerHTML = figs.map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
 
   const bars = [["General hospital", N.general.mean_beds, "gen"], ["All psychiatric", N.psych.mean_beds, ""]]
     .concat(Object.entries(N.psych_by_ownership).sort((a, b) => b[1].mean_beds - a[1].mean_beds).map(([k, v]) => [`Psychiatric, ${k.toLowerCase()}`, v.mean_beds, ""]));
   const max = Math.max(...bars.map(b => b[1])) * 1.05;
   $("sizebars").innerHTML = bars.map(([l, v, c]) => `<div class="hrow"><span>${esc(l)}</span><div class="track"><div class="fill ${c}" style="width:${v / max * 100}%">${fmt(v)}</div><div class="cap" style="left:${16 / max * 100}%"></div></div></div>`).join("");
 
-  // States
-  const states = S.states.filter(s => s.state !== "PR" || s.hospitals > 0);
-  let ssort = {k: "all_beds_per_100k", d: -1};
-  const drawStates = () => {
-    const rows = [...states].sort((a, b) => (a[ssort.k] > b[ssort.k] ? 1 : a[ssort.k] < b[ssort.k] ? -1 : 0) * ssort.d);
-    $("statetable").tBodies[0].innerHTML = rows.map(s => `<tr data-s="${esc(s.state)}" style="cursor:pointer"><td>${esc(s.name)}</td><td class="num">${fmt(s.hospitals)}</td><td class="num">${fmt(s.beds)}</td><td class="num">${s.beds_per_100k.toFixed(1)}</td><td class="num">${fmt(s.unit_beds)}</td><td class="num">${s.all_beds_per_100k.toFixed(1)}</td><td class="num">${fmt(s.imd_16_hospitals)}</td></tr>`).join("");
+  // States map
+  const states = S.states.filter(s => P[s.state]);
+  const byState = Object.fromEntries(states.map(s => [s.state, s]));
+  const cuts = [20, 30, 40, 50], shades = ["#e1e6fa", "#a9b6f2", "#6f86ea", "#2c48dc", "#1f38bc"];
+  const shade = v => shades[cuts.filter(c => v >= c).length];
+  const labels = ["Under 20", "20 to 29", "30 to 39", "40 to 49", "50 or more"];
+  $("mapkey").innerHTML = labels.map((l, i) => `<span><i style="background:${shades[i]}"></i>${l}</span>`).join("") + `<span class="note">beds per 100,000</span>`;
+  $("map").innerHTML = states.map(s => `<path d="${P[s.state]}" data-s="${esc(s.state)}" fill="${shade(s.all_beds_per_100k)}" tabindex="0" role="button" aria-label="${esc(s.name)}"><title>${esc(s.name)}: ${s.all_beds_per_100k.toFixed(1)} beds per 100,000</title></path>`).join("");
+  const stOpts = [...states].sort((a, b) => a.name.localeCompare(b.name)).filter(s => s.hospitals > 0 || s.unit_beds > 0).map(s => `<option value="${esc(s.state)}">${esc(s.name)}</option>`).join("");
+  $("mapstate").insertAdjacentHTML("beforeend", stOpts);
+  const pickState = st => {
+    const s = byState[st];
+    $("mapstate").value = st || "";
+    document.querySelectorAll("#map path").forEach(p => p.classList.toggle("on", p.dataset.s === st));
+    if (!s) { $("panelbody").innerHTML = `<p class="note">Select a state to see its numbers.</p>`; return; }
+    const rows = [
+      ["Psychiatric hospitals", fmt(s.hospitals)], ["Beds in those hospitals", fmt(s.beds)],
+      ["Per 100,000 residents", s.beds_per_100k.toFixed(1)], ["Median hospital size", s.median_beds == null ? "" : fmt(s.median_beds) + " beds"],
+      ["For-profit beds", fmt(s["beds_For-profit"])], ["Nonprofit beds", fmt(s.beds_Nonprofit)], ["Public beds", fmt(s.beds_Government)],
+      ["General hospitals with psychiatric units", fmt(s.unit_hospitals)], ["Beds in those units", fmt(s.unit_beds)],
+      ["Hospitals with 16 or fewer beds", fmt(s.imd_16_hospitals)],
+    ];
+    $("panelbody").innerHTML = `<h3 style="margin-top:14px">${esc(s.name)}</h3><div class="big">${s.all_beds_per_100k.toFixed(1)}</div><span class="note">psychiatric beds per 100,000 residents, all settings</span><dl>${rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl><button type="button" id="showhosp">Show this state's hospitals</button>`;
+    $("showhosp").addEventListener("click", () => { $("find").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); });
+    $("fstate").value = st; $("simstate").value = st; sim(); drawHosp();
   };
-  sortable($("statetable"), ssort, drawStates);
-  drawStates();
-  $("statetable").tBodies[0].addEventListener("click", e => {
-    const tr = e.target.closest("tr"); if (!tr) return;
-    $("simstate").value = tr.dataset.s; $("fstate").value = tr.dataset.s; sim(); drawHosp();
-    $("size").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
-  });
-  const stOpts = states.filter(s => s.hospitals > 0).map(s => `<option value="${esc(s.state)}">${esc(s.name)}</option>`).join("");
+  $("map").addEventListener("click", e => { const st = e.target.closest("path")?.dataset.s; if (st) pickState(st); });
+  $("map").addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.dataset.s) { e.preventDefault(); pickState(e.target.dataset.s); } });
+  $("mapstate").addEventListener("change", e => pickState(e.target.value));
   $("simstate").insertAdjacentHTML("beforeend", stOpts);
   $("fstate").insertAdjacentHTML("beforeend", stOpts);
 
@@ -261,8 +295,8 @@ function start(S) {
     const beds = ok.reduce((t, h) => t + h.beds, 0), all = pool.reduce((t, h) => t + h.beds, 0);
     $("capval").textContent = cap;
     $("simh").textContent = `${fmt(ok.length)} of ${fmt(pool.length)}`;
-    $("simb").textContent = all ? pct(beds / all) : "0%";
-    $("simb").nextElementSibling.textContent = `of beds eligible (${fmt(beds)} of ${fmt(all)})`;
+    $("simb").textContent = fmt(beds);
+    $("simb").nextElementSibling.textContent = `beds eligible (${all ? pct(beds / all) : "0%"} of ${fmt(all)})`;
   }
   sim();
 
@@ -319,13 +353,12 @@ function start(S) {
   const at = cap => { const ok = H.filter(h => h.beds <= cap); return [ok.length, ok.reduce((t, h) => t + h.beds, 0)]; };
   const [h108, b108] = at(108), [h144, b144] = at(144);
   const recs = [
-    ["Repeal the IMD exclusion.", `Only ${N.imd_16.hospitals} of ${fmt(N.psych.hospitals)} psychiatric hospitals are small enough for federal Medicaid payment today. Repeal would make every existing psychiatric hospital bed eligible.`, "Objection: repeal has a federal cost, and states could shift care they already fund onto Medicaid without adding beds."],
-    ["If repeal is not possible, raise the bed limit.", `A limit of 108 beds, the average size in the 2025 report, would cover ${fmt(h108)} hospitals and ${fmt(b108)} beds; a limit of 144 would cover ${fmt(h144)} hospitals and ${fmt(b144)} beds, while still excluding most large state hospitals.`, "Objection: any cutoff invites hospitals to resize around it, as the cluster of hospitals at exactly 16 beds shows."],
-    ["Tie new federal payment to access for Medicaid patients.", "For-profit hospitals drove nearly all recent growth in beds but serve a small and shrinking share of Medicaid patients. Payment could come with commitments to admit them.", "Objection: conditions can deter the providers most able to add capacity."],
-    ["Count beds in operation, not only beds reported.", "Cost reports record beds hospitals say are available, not beds that are staffed. CMS could collect staffed beds on the cost report, and states could publish operating beds as some already do.", "Objection: new reporting adds burden to hospitals already short of staff."],
-    ["Modernize psychiatric hospital Conditions of Participation.", "Medicare's extra rules for psychiatric hospitals, such as detailed treatment plan requirements written for long stays, raise the fixed cost of running a hospital.", "Objection: some of these rules protect patients who are held involuntarily."],
+    ["Repeal the IMD exclusion.", `Only ${N.imd_16.hospitals} of ${fmt(N.psych.hospitals)} psychiatric hospitals are small enough for federal Medicaid payment today. Repeal would make every existing psychiatric hospital bed eligible.`],
+    ["If repeal is not possible, raise the bed limit.", `A limit of 108 beds would cover ${fmt(h108)} hospitals and ${fmt(b108)} beds; a limit of 144 would cover ${fmt(h144)} hospitals and ${fmt(b144)} beds, while still excluding most large state hospitals.`],
+    ["Count beds in operation, not only beds reported.", "Cost reports record beds hospitals say are available, not beds that are staffed. CMS could collect staffed beds on the cost report, and states could publish operating beds as some already do."],
+    ["Modernize psychiatric hospital Conditions of Participation.", "Medicare's extra rules for psychiatric hospitals, such as detailed treatment plan requirements written for long stays, raise the fixed cost of running a hospital."],
   ];
-  $("recs").innerHTML = recs.map(([h, p, c]) => `<div class="rec"><h3>${esc(h)}</h3><p>${esc(p)}</p><p class="counter">${esc(c)}</p></div>`).join("");
+  $("recs").innerHTML = recs.map(([h, p]) => `<div class="rec"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("");
 
   $("built").textContent = `Data through cost reports beginning in ${Y}. Built ${S.meta.built}.`;
   $("citeyear").textContent = S.meta.built.slice(0, 4);

@@ -15,6 +15,7 @@ Downloads produced by the pipeline (in `docs/data/`):
 - `psychiatric_hospital_year.csv`: one row per psychiatric hospital and year, 2012 to 2024
 - `all_hospital_year.csv`: the same for psychiatric and short-term general acute care hospitals
 - `site.json`: every figure shown on the website
+- `state-paths.json`: state outlines for the map, made once by `code/make_state_paths.mjs` from us-atlas (Census boundaries)
 
 ## Definitions
 
