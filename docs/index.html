@@ -21,6 +21,7 @@ nav a{color:#e8ecfc;text-decoration:none;flex:none}nav a:hover{text-decoration:u
 #hero{background:var(--blue);color:#fff}#hero h1{color:#fff}#hero p{color:#e8ecfc}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.imd{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px 40px}.imd p{max-width:none}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--fp)}
 @media(max-width:860px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stat{padding:18px 20px 4px 0;border-bottom:1px solid var(--line)}
@@ -75,7 +76,7 @@ footer{background:#20222e;color:#e8ecfc}footer a{color:#e8ecfc}
 </head>
 <body>
 <nav aria-label="Sections">
-  <a href="#hero">Overview</a><a href="#stats">Summary stats</a><a href="#size">Size and the IMD rule</a><a href="#trend">Trends</a><a href="#money">Finances</a><a href="#states">States</a><a href="#find">Find a hospital</a><a href="#policy">Policy</a><a href="#data">Data and methods</a>
+  <a href="#hero">Overview</a><a href="#stats">The IMD exclusion</a><a href="#size">Size and the IMD rule</a><a href="#trend">Trends</a><a href="#money">Finances</a><a href="#states">States</a><a href="#find">Find a hospital</a><a href="#policy">Policy</a><a href="#data">Data and methods</a>
 </nav>
 
 <header id="hero" class="band">
@@ -94,8 +95,12 @@ footer{background:#20222e;color:#e8ecfc}footer a{color:#e8ecfc}
 
 <section id="stats" class="band">
   <div class="wrap">
-    <h2>Summary stats</h2>
-    <div class="stats" id="figs"></div>
+    <h2>Medicaid's IMD exclusion</h2>
+    <div class="imd">
+      <p>Since Medicaid's creation in 1965, federal law has barred the program from paying for care for adults ages 21 to 64 in an "institution for mental diseases," or IMD. Medicaid defines an IMD as a hospital, nursing facility, or other institution of more than 16 beds that is primarily engaged in treating people with mental illness. Because of this 16-bed limit, codified in regulation in 1988, nearly every psychiatric hospital in the country is barred from receiving federal Medicaid funding for these patients.</p>
+      <p>The exclusion was meant to keep states from shifting the cost of their state asylums onto the federal government. In practice, it gave states a strong financial reason to empty them. Medicaid covers at least half the cost of care in nearly every other setting, but nothing for care in a state psychiatric hospital. Before Medicaid, the population of public mental hospitals was falling by about 1.5% a year; after 1965, the decline accelerated to about 6% a year. Accounting for population growth, the number of state psychiatric beds is down by more than 97% from its 1955 peak, and most of the beds that remain are now occupied by forensic patients from the criminal justice system.</p>
+      <p>Congress and CMS have carved out exceptions over the years, for children and older adults, for short stays paid through Medicaid managed care, and through Section 1115 waivers. None has reversed the decline. As long as a hospital's size determines whether its care can be covered, Medicaid beneficiaries with serious mental illness will have few options for inpatient treatment.</p>
+    </div>
   </div>
 </section>
 
@@ -229,14 +234,7 @@ function start(S, P) {
   const t0 = S.trend[0], t1 = S.trend[S.trend.length - 1];
   const grow = (a, b) => Math.round((b / a - 1) * 100);
 
-  $("lede").textContent = `In ${Y}, ${fmt(N.psych.hospitals)} freestanding psychiatric hospitals reported ${fmt(N.psych.beds)} beds to CMS. The average hospital had ${fmt(N.psych.mean_beds)} beds and the median ${fmt(N.psych.median_beds)}, against ${fmt(N.general.mean_beds)} and ${fmt(N.general.median_beds)} for general acute care hospitals.`;
-  const figs = [
-    [fmt(N.psych.hospitals), "psychiatric hospitals"],
-    [fmt(N.psych.beds), "beds in those hospitals"],
-    [fmt(N.units.beds), `beds in psychiatric units of ${fmt(N.units.hospitals)} general hospitals`],
-    [fmt(N.imd_16.hospitals), `hospitals small enough for Medicaid under the 16-bed rule (${pct(N.imd_16.hospitals / N.psych.hospitals)})`],
-  ];
-  $("figs").innerHTML = figs.map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+  $("lede").textContent = `In ${Y}, ${fmt(N.psych.hospitals)} freestanding psychiatric hospitals reported ${fmt(N.psych.beds)} beds to CMS, and another ${fmt(N.units.beds)} beds were in psychiatric units of ${fmt(N.units.hospitals)} general hospitals. The average psychiatric hospital had ${fmt(N.psych.mean_beds)} beds and the median ${fmt(N.psych.median_beds)}, against ${fmt(N.general.mean_beds)} and ${fmt(N.general.median_beds)} for general acute care hospitals. Only ${N.imd_16.hospitals} psychiatric hospitals (${pct(N.imd_16.hospitals / N.psych.hospitals)}) are small enough to receive federal Medicaid payment under the 16-bed rule.`;
 
   const bars = [["General hospital", N.general.mean_beds, "gen"], ["All psychiatric", N.psych.mean_beds, ""]]
     .concat(Object.entries(N.psych_by_ownership).sort((a, b) => b[1].mean_beds - a[1].mean_beds).map(([k, v]) => [`Psychiatric, ${k.toLowerCase()}`, v.mean_beds, ""]));
@@ -282,7 +280,7 @@ function start(S, P) {
   const bmax = Math.max(...binTot);
   $("bins").innerHTML = B.bins.map((b, i) => `<div class="stackbar"><span>${esc(b)} beds</span><div class="seg" style="width:${binTot[i] / bmax * 100}%">${owners.map(o => `<div title="${esc(o)}: ${B.by_ownership[o][i]}" style="width:${B.by_ownership[o][i] / binTot[i] * 100}%;background:${OWN[o]}"></div>`).join("")}</div><span>${binTot[i]}</span></div>`).join("");
   const over144 = binTot[4], govOver = B.by_ownership.Government[4];
-  $("sizetext").textContent = `Only ${N.imd_16.hospitals} of ${fmt(N.psych.hospitals)} psychiatric hospitals have 16 or fewer beds, holding ${fmt(N.imd_16.beds)} of ${fmt(N.psych.beds)} beds. Most for-profit hospitals have 73 to 144 beds. Public hospitals make up ${govOver} of the ${over144} hospitals with 145 or more beds.`;
+  $("sizetext").textContent = `Hospitals with 16 or fewer beds hold just ${fmt(N.imd_16.beds)} of ${fmt(N.psych.beds)} psychiatric hospital beds. Most for-profit hospitals have 73 to 144 beds. Public hospitals make up ${govOver} of the ${over144} hospitals with 145 or more beds.`;
 
   // Simulator
   const presets = [16, 36, 108, 144];
